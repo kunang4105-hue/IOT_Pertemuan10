@@ -1,0 +1,297 @@
+[
+    {
+        "id": "tab_iot10",
+        "type": "tab",
+        "label": "Tugas Pertemuan 10",
+        "disabled": false,
+        "info": "Dashboard kontrol relay, PWM, dan monitoring suhu"
+    },
+    {
+        "id": "mqtt_in_suhu",
+        "type": "mqtt in",
+        "z": "tab_iot10",
+        "name": "Suhu DHT22",
+        "topic": "iot/2410010229/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_hivemq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "gauge_suhu"
+            ]
+        ]
+    },
+    {
+        "id": "gauge_suhu",
+        "type": "ui_gauge",
+        "z": "tab_iot10",
+        "name": "Gauge Suhu",
+        "group": "ui_grp_monitor",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Suhu",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "38",
+        "diff": false,
+        "className": "",
+        "x": 380,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "sw_relay",
+        "type": "ui_switch",
+        "z": "tab_iot10",
+        "name": "Switch Relay",
+        "label": "Relay",
+        "tooltip": "",
+        "group": "ui_grp_kontrol",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": true,
+        "className": "",
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "mqtt_out_relay"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out_relay",
+        "type": "mqtt out",
+        "z": "tab_iot10",
+        "name": "Publish Relay",
+        "topic": "iot/2410010229/aktuator/relay",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_hivemq",
+        "x": 400,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "sl_pwm",
+        "type": "ui_slider",
+        "z": "tab_iot10",
+        "name": "Slider PWM",
+        "label": "PWM LED (0-255)",
+        "tooltip": "",
+        "group": "ui_grp_kontrol",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "255",
+        "step": 1,
+        "className": "",
+        "x": 150,
+        "y": 260,
+        "wires": [
+            [
+                "mqtt_out_pwm"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out_pwm",
+        "type": "mqtt out",
+        "z": "tab_iot10",
+        "name": "Publish PWM",
+        "topic": "iot/2410010229/aktuator/pwm",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_hivemq",
+        "x": 400,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_st_relay",
+        "type": "mqtt in",
+        "z": "tab_iot10",
+        "name": "Status Relay",
+        "topic": "iot/2410010229/status/relay",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_hivemq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 360,
+        "wires": [
+            [
+                "txt_st_relay"
+            ]
+        ]
+    },
+    {
+        "id": "txt_st_relay",
+        "type": "ui_text",
+        "z": "tab_iot10",
+        "group": "ui_grp_kontrol",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Status Relay",
+        "label": "Status Relay",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 390,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_st_pwm",
+        "type": "mqtt in",
+        "z": "tab_iot10",
+        "name": "Status PWM",
+        "topic": "iot/2410010229/status/pwm",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_hivemq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 420,
+        "wires": [
+            [
+                "txt_st_pwm"
+            ]
+        ]
+    },
+    {
+        "id": "txt_st_pwm",
+        "type": "ui_text",
+        "z": "tab_iot10",
+        "group": "ui_grp_kontrol",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Status PWM",
+        "label": "Status PWM",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 390,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "broker_hivemq",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui_grp_monitor",
+        "type": "ui_group",
+        "name": "Monitoring",
+        "tab": "ui_tab_main",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_grp_kontrol",
+        "type": "ui_group",
+        "name": "Kontrol",
+        "tab": "ui_tab_main",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_tab_main",
+        "type": "ui_tab",
+        "name": "Dashboard IoT",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "2ef7060383e271e7",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
